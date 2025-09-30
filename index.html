@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Techkwadraat Kaders & Framework</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Techkwadraat" class="brand__logo" />
+        <div>
+          <p class="brand__title" data-i18n="appTitle">Techkwadraat Kaders &amp; Framework</p>
+          <p class="brand__subtitle" data-i18n="appSubtitle">Breda 2025–2028 | Techcolleges</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav__link" data-target="inform" data-i18n="navInform">Informeren</button>
+        <button class="nav__link" data-target="formalize" data-i18n="navFormalize">Formaliseren</button>
+        <button class="nav__link" data-target="monitor" data-i18n="navMonitor">Borgen &amp; Monitoren</button>
+        <button class="nav__link" data-target="report" data-i18n="navReport">Rapportages</button>
+      </nav>
+      <div class="lang-switch">
+        <button data-lang="nl" class="lang-switch__btn lang-switch__btn--active">NL</button>
+        <button data-lang="en" class="lang-switch__btn">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="inform" class="panel">
+        <h1 data-i18n="informTitle">Projectkaders &amp; Framework</h1>
+        <div class="grid grid--2">
+          <article class="card">
+            <h2 data-i18n="frameworkModelTitle">Framework ontwerpmodel</h2>
+            <p data-i18n="frameworkModelIntro">
+              Het Techkwadraat framework vertaalt de intentieverklaringen naar een modulair ontwerp voor techcolleges. Elke invulling volgt dezelfde cyclus: ambitie &rarr; co-creatie met bedrijven &rarr; uitvoering &rarr; monitoring.
+            </p>
+            <ul class="pill-list" id="framework-pill-list"></ul>
+          </article>
+          <article class="card">
+            <h2 data-i18n="projectGuardsTitle">Projectkaders (verplicht)</h2>
+            <ol class="guards" id="guards-list"></ol>
+          </article>
+        </div>
+        <article class="card card--cases">
+          <h2 data-i18n="casesTitle">Voorbeeldcases</h2>
+          <div id="case-list" class="cases"></div>
+        </article>
+      </section>
+
+      <section id="formalize" class="panel">
+        <h1 data-i18n="formalizeTitle">Invulling techcollege samenstellen</h1>
+        <form id="framework-form" class="form">
+          <fieldset>
+            <legend data-i18n="formGeneral">Algemene gegevens</legend>
+            <div class="form__row">
+              <label>
+                <span data-i18n="formSchool">School / College</span>
+                <input name="school" required />
+              </label>
+              <label>
+                <span data-i18n="formProgramLeader">Projectleider</span>
+                <input name="projectLeader" required />
+              </label>
+            </div>
+            <div class="form__row">
+              <label>
+                <span data-i18n="formCycle">Programmaperiode</span>
+                <input name="cycle" placeholder="2025-2026" required />
+              </label>
+              <label>
+                <span data-i18n="formStatus">Status</span>
+                <select name="status">
+                  <option value="draft" data-i18n="formStatusDraft">Concept</option>
+                  <option value="inReview" data-i18n="formStatusReview">Ter review</option>
+                  <option value="approved" data-i18n="formStatusApproved">Goedgekeurd</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="formModules">Leerreeks &amp; modules</legend>
+            <div id="module-list" class="dynamic-list"></div>
+            <button type="button" class="btn" id="add-module" data-i18n="btnAddModule">Module toevoegen</button>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="formCompanies">Bedrijfsbetrokkenheid</legend>
+            <div id="company-list" class="dynamic-list"></div>
+            <button type="button" class="btn" id="add-company" data-i18n="btnAddCompany">Bedrijf toevoegen</button>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="formInclusion">Inclusie &amp; diversiteit</legend>
+            <div class="checklist" id="inclusion-list"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="formSto">STO / vmbo-doorvertaling</legend>
+            <div id="sto-list" class="dynamic-list"></div>
+            <button type="button" class="btn" id="add-sto" data-i18n="btnAddSto">STO-koppeling toevoegen</button>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="formApprovals">Approvals</legend>
+            <div class="form__row">
+              <label>
+                <span data-i18n="formProjectLeaderApproval">Projectleider akkoord</span>
+                <input type="checkbox" name="projectLeaderApproval" />
+              </label>
+              <label>
+                <span data-i18n="formProgramManagerApproval">Programmamanager akkoord</span>
+                <input type="checkbox" name="programManagerApproval" />
+              </label>
+              <label>
+                <span data-i18n="formStoApproval">STO-koppeling bevestigd</span>
+                <input type="checkbox" name="stoApproval" />
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form__actions">
+            <button type="button" class="btn btn--secondary" id="validate-btn" data-i18n="btnValidate">Compliance-check</button>
+            <button type="submit" class="btn" data-i18n="btnSave">Opslaan in versiehistorie</button>
+          </div>
+        </form>
+        <aside class="card" id="validation-result"></aside>
+      </section>
+
+      <section id="monitor" class="panel">
+        <h1 data-i18n="monitorTitle">Borgen &amp; monitoring</h1>
+        <div class="grid grid--2">
+          <article class="card">
+            <h2 data-i18n="timelineTitle">Versiehistorie</h2>
+            <ol id="timeline" class="timeline"></ol>
+          </article>
+          <article class="card">
+            <h2 data-i18n="complianceSnapshotTitle">Compliance snapshot</h2>
+            <div id="compliance-snapshot" class="snapshot"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="report" class="panel">
+        <h1 data-i18n="reportTitle">Rapportages &amp; exports</h1>
+        <div class="card">
+          <p data-i18n="reportIntro">
+            Exporteer de huidige invulling voor audit, bespreking met bedrijven of rapportage richting gemeente en STO.
+          </p>
+          <div class="form__actions">
+            <button class="btn" id="export-json" data-i18n="btnExportJson">Exporteer JSON</button>
+            <button class="btn btn--secondary" id="export-pdf" data-i18n="btnExportPdf">Print / PDF</button>
+          </div>
+          <pre id="export-preview" class="export-preview"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p data-i18n="footerNote">Techkwadraat Breda | Inclusieve techcolleges met bedrijven, STO en scholen.</p>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
